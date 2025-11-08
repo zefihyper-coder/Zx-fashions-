@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mandatory for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zefi Fashions | Modern Style</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font and smooth scrolling */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom styles for hover/focus states */
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            /* Updated shadow color to match new accent */
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4); 
+        }
+        .product-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#111827', // Dark Grey
+                        'brand-accent': '#00F0FF', // Electric Cyan (High-tech accent)
+                        'brand-light': '#F9FAFB', // Light Grey
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-brand-light min-h-screen">
+
+    <!-- Header and Navigation -->
+    <header class="sticky top-0 z-50 bg-brand-dark shadow-xl bg-opacity-95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Brand Name -->
+            <div class="text-3xl font-extrabold tracking-tight text-brand-light">
+                <!-- Updated Brand Name -->
+                <a href="#home" class="hover:text-brand-accent transition duration-300">Zefi Fashions</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#collections" class="text-lg font-medium hover:text-brand-accent transition duration-300">Collections</a>
+                <!-- Updated Menu Link -->
+                <a href="#mission" class="text-lg font-medium hover:text-brand-accent transition duration-300">Design Philosophy</a>
+                <a href="#" class="text-lg font-medium hover:text-brand-accent transition duration-300">Shop All</a>
+                <a href="#" class="text-lg font-medium hover:text-brand-accent transition duration-300">Account</a>
+            </div>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-brand-light p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-accent transition duration-300" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Container (Initially Hidden) -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+            <div class="flex flex-col space-y-3 pt-2">
+                <a href="#collections" class="mobile-menu-link text-lg font-medium hover:text-brand-accent transition duration-300 border-b border-gray-700 pb-2">Collections</a>
+                <a href="#mission" class="mobile-menu-link text-lg font-medium hover:text-brand-accent transition duration-300 border-b border-gray-700 pb-2">Design Philosophy</a>
+                <a href="#" class="mobile-menu-link text-lg font-medium hover:text-brand-accent transition duration-300 border-b border-gray-700 pb-2">Shop All</a>
+                <a href="#" class="mobile-menu-link text-lg font-medium hover:text-brand-accent transition duration-300 pb-2">Account</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative overflow-hidden pt-16 md:pt-32 pb-16 md:pb-24 bg-cover bg-center" style="background-image: url('https://placehold.co/1200x800/1F2937/00F0FF?text=DEFINING+MODERN+STYLE');">
+            <!-- Overlay for better text readability -->
+            <div class="absolute inset-0 bg-brand-dark opacity-70"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+                <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight tracking-tight mb-6 text-brand-light">
+                    Defining Modern Style
+                </h1>
+                <p class="text-xl sm:text-2xl mb-10 text-gray-300 max-w-3xl mx-auto">
+                    Elevated looks, versatile collections. Discover the fusion of contemporary design and timeless elegance.
+                </p>
+                <a href="#collections" class="btn-primary inline-block px-10 py-4 text-xl font-bold bg-brand-accent text-brand-dark rounded-full transition duration-500 shadow-lg hover:shadow-2xl">
+                    Explore New Arrivals
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Collections Section -->
+        <section id="collections" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12 text-brand-light">Featured Collections</h2>
+
+            <!-- Collection Grid: 1 column on mobile, 2 columns on medium, 3 columns on large -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Product Card 1: The City Collection -->
+                <div class="product-card bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+                    <img src="https://placehold.co/600x800/374151/00F0FF?text=The+City+Collection" alt="The City Collection" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2 text-brand-light">The City Collection</h3>
+                        <p class="text-gray-400 mb-4">Sharp silhouettes and tailored pieces designed for urban movement.</p>
+                        <a href="#" class="text-brand-accent font-semibold hover:underline">Shop City Wear &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 2: Seasonal Staples -->
+                <div class="product-card bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+                    <img src="https://placehold.co/600x800/4B5563/00F0FF?text=Seasonal+Staples" alt="Seasonal Staples" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2 text-brand-light">Seasonal Staples</h3>
+                        <p class="text-gray-400 mb-4">The essential coats and layers for navigating transitional weather in style.</p>
+                        <a href="#" class="text-brand-accent font-semibold hover:underline">Shop Outerwear &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 3: Elevated Basics -->
+                <div class="product-card bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+                    <img src="https://placehold.co/600x800/6B7280/00F0FF?text=Elevated+Basics" alt="Elevated Basics" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2 text-brand-light">Elevated Basics</h3>
+                        <p class="text-gray-400 mb-4">Superior materials and perfected cuts for the foundation of your daily wardrobe.</p>
+                        <a href="#" class="text-brand-accent font-semibold hover:underline">Shop Tees &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Brand Mission Section (Design Philosophy) -->
+        <section id="mission" class="py-16 md:py-24 bg-gray-900">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Updated Title -->
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-brand-accent">Our Design Philosophy</h2>
+                <p class="text-lg text-gray-300 leading-relaxed mb-8">
+                    We believe in clothing as expression. Zefi Fashions is focused on **creating versatile, high-quality wardrobes** that empower individual style. We prioritize aesthetic longevity and superior fit.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8 mt-10">
+                    <div class="text-center">
+                        <!-- Icon 1: Updated Text -->
+                        <svg class="w-12 h-12 mx-auto mb-3 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 12h2m10 0h2M7 5h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                        <p class="font-semibold text-lg">Aesthetic Versatility</p>
+                    </div>
+                    <div class="text-center">
+                        <!-- Icon 2: Updated Text -->
+                        <svg class="w-12 h-12 mx-auto mb-3 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <p class="font-semibold text-lg">Superior Fit</p>
+                    </div>
+                    <div class="text-center">
+                        <!-- Icon 3: Updated Text -->
+                        <svg class="w-12 h-12 mx-auto mb-3 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.042c-.443.14-.687.568-.5.922.37.712.912 1.346 1.621 1.84A8.995 8.995 0 0012 18a8.995 8.995 0 007.477-4.526 7.427 7.427 0 001.621-1.84c.187-.354-.05-.782-.5-.922z"></path></svg>
+                        <p class="font-semibold text-lg">Crafted for Longevity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter CTA -->
+        <section class="py-16 bg-brand-dark">
+            <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-gray-800 p-8 rounded-xl shadow-3xl">
+                <!-- Updated Text -->
+                <h3 class="text-3xl font-bold mb-4 text-brand-light">Join the Style Network</h3>
+                <p class="text-gray-400 mb-6">Be the first to see new releases and get exclusive access to styling tips.</p>
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email address" class="flex-grow p-3 rounded-lg border-2 border-gray-600 bg-gray-700 text-brand-light focus:outline-none focus:border-brand-accent" required>
+                    <button type="submit" class="px-6 py-3 bg-brand-accent text-brand-dark font-bold rounded-lg hover:bg-opacity-90 transition duration-300">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 mt-12 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8 text-gray-400">
+                <!-- Column 1: Shop -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-brand-light">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Archive Sale</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Men's Apparel</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Women's Apparel</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Brand -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-brand-light">The Brand</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#mission" class="hover:text-brand-accent transition duration-300">Design Philosophy</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Our Craftsmanship</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Flagship Locations</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Legal -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-brand-light">Help & Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Shipping</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Warranty & Returns</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition duration-300">Data Privacy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Social Media Icons -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-brand-light">Connect</h4>
+                    <div class="flex space-x-4">
+                        <!-- Placeholder for Social Icons (using text/emoji for simplicity) -->
+                        <a href="#" class="text-2xl hover:text-brand-accent transition duration-300" aria-label="Instagram">📸</a>
+                        <a href="#" class="text-2xl hover:text-brand-accent transition duration-300" aria-label="Twitter">🐦</a>
+                        <a href="#" class="text-2xl hover:text-brand-accent transition duration-300" aria-label="Facebook">📘</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright and Final Text -->
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center text-gray-500">
+                &copy; 2025 Zefi Fashions. All Rights Reserved. Where style meets substance.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+            // Toggle function for the menu button
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when a link is clicked (for better mobile UX)
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html> is ka mujhe css vala java script vala or html vala link bhej do
